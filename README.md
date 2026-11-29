@@ -17,9 +17,9 @@ Practical long-form guides about freelancing, Gewerbe, taxes, accounting, insura
 
 ## Current Status / Актуальность
 
-The main freelancer/Gewerbe guide was last refreshed on `02.05.2026` for key 2026 figures, links, annual filing guidance, insurance, visa notes, and resource sections.
+Latest release: `2026.Q4`. The main freelancer/Gewerbe guide was last updated on `20.11.2026` (kept under `articles/2025/` to preserve existing links). Recent 2026 updates cover 2026 tax, insurance, filing-deadline, and visa figures, targeted legal and tax corrections with official sources, restored examples, Chapter 10 on AI in freelancing (Claude, Codex, GDPR, EU AI Act), Chapter 11 on closing or pausing a business, restructured headings and TOC, English tables and screenshots, and WordPress publishing tools.
 
-Основной гайд по фрилансу и Gewerbe обновлен `02.05.2026`: проверены ключевые цифры на 2026 год, ссылки, раздел годовой декларации, страховки, визовые заметки и полезные ресурсы.
+Последний релиз: `2026.Q4`. Основной гайд по фрилансу и Gewerbe последний раз обновлён `20.11.2026` (файлы остаются в `articles/2025/`, чтобы не ломать существующие ссылки). Обновления 2026 года включают актуальные на 2026 год цифры по налогам, страховкам, срокам деклараций и визам, юридические и налоговые уточнения со ссылками на официальные источники, возвращённые примеры, главу 10 об ИИ во фрилансе (Claude, Codex, GDPR, EU AI Act), главу 11 о закрытии или приостановке деятельности, обновлённую структуру заголовков и оглавления, английские таблицы и скриншоты, а также инструменты публикации в WordPress.
 
 This content is educational and practical, but it is not tax, legal, accounting, or immigration advice. Always verify current requirements with official sources, Finanzamt, Ausländerbehörde, Krankenkasse, or a qualified Steuerberater.
 
@@ -30,21 +30,25 @@ This content is educational and practical, but it is not tax, legal, accounting,
 ```text
 articles/
   2025/
-    freelancer-gewerbe-guide.md       Russian Markdown guide
-    freelancer-gewerbe-guide-en.md    English Markdown guide
+    freelancer-gewerbe-guide.md       Russian Markdown guide (updated 2026-11-20)
+    freelancer-gewerbe-guide-en.md    English Markdown guide (updated 2026-11-20)
   assets/
-    freelancer-gewerbe-guide/         Images used by the guide
+    freelancer-gewerbe-guide/         Images used by the guide (RU & EN)
   README.md                           Article index
 
-blog/
-  freelance-guide.ru.html             WordPress-style HTML version of the Russian guide
+tools/
+  wp_export.py                        Markdown-to-WordPress HTML exporter
+  wp_publish.sh                       Dry-run / publish wrapper for WordPress
 
 sources/
   freelanceguide.html                 Source/export copy
   freelancer_gewerbe_guide_v0.5.docx  DOCX source/export
 
+blog/
+  freelance-guide.ru.html             Local WordPress HTML export (gitignored)
+
 podcasts/
-  FreelancerDE-Podcast-*.mp4          Related podcast/video files
+  FreelancerDE-Podcast-*.mp4          Local related podcast/video files (gitignored)
 ```
 
 ## Editing Rule / Правило обновления
