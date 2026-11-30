@@ -14,7 +14,7 @@ summary: >-
 
 Russian version: [Freelancer Gewerbe Guide (RU)](freelancer-gewerbe-guide.md)
 
-**Last updated:** 20.11.2026: Chapter 11 on closing or pausing your business was added. 18.11.2026: Registration, tax, insurance and hourly-rate sections received targeted corrections, several original examples and tips were restored, and Chapter 10 on AI in freelancing was added. On 02.05.2026: Internal links, external sources, and key 2026 tax figures were checked: Grundfreibetrag, Kinderfreibetrag, Kleinunternehmerregelung limits, filing deadlines, and baseline health-insurance parameters. Rules can change, so before filing or applying, verify the current requirements with Finanzamt, Ausländerbehörde, Krankenkasse, or a Steuerberater.
+**Last updated:** 30.11.2026: Added a reverse-charge warning (§ 13b UStG) to the Kleinunternehmerregelung section and clarified the tax overview table in Chapter 2. 20.11.2026: Chapter 11 on closing or pausing your business was added. 18.11.2026: Registration, tax, insurance and hourly-rate sections received targeted corrections, several original examples and tips were restored, and Chapter 10 on AI in freelancing was added. On 02.05.2026: Internal links, external sources, and key 2026 tax figures were checked: Grundfreibetrag, Kinderfreibetrag, Kleinunternehmerregelung limits, filing deadlines, and baseline health-insurance parameters. Rules can change, so before filing or applying, verify the current requirements with Finanzamt, Ausländerbehörde, Krankenkasse, or a Steuerberater.
 
 ## Contents
 
@@ -150,6 +150,7 @@ Questions or feedback? Email fedotov.ilya (at) gmail.com or reach out on [Linked
 
 | **Change** | **Page** | **Date** | **Comments** | **Author** |
 |----|:--:|:--:|:--:|:--:|
+| Reverse charge for Kleinunternehmer | Chapter 2 | 30.11.2026 | Added § 13b UStG and § 18(4a) UStG warning to Kleinunternehmerregelung, cross-links to Chapters 3 and 10, and clarified the tax overview table | Ilya |
 | Chapter 11: closing the business | Chapter 11 | 20.11.2026 | Close or keep as a side gig, Freiberufler and Gewerbe, final-year taxes, insurance, self-employment residence permits, checklist | Ilya |
 | Chapter 10: AI in freelancing | Chapter 10 | 18.11.2026 | Claude and Codex plans and training, GDPR and AVV, NDAs and § 203 StGB, AI Act, reverse charge for subscriptions, German Business Kit (preview) | Ilya |
 | Legal and tax corrections, restored examples | Entire document | 18.11.2026 | Freiberufler vs Gewerbe, §141 AO, VAT periods (2027 start-ups), trade tax credit, car VAT example, KUR invoice note, retention, accident insurance, hourly rate, status comparison table | Ilya |
@@ -339,13 +340,13 @@ Taxes are a mandatory “quest” for every freelancer or small business in Germ
 | Tax | Base | Who pays | Key thresholds/rates | When to file/pay | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Income tax (ESt) | Taxable income | Individuals with taxable income | 2026 Grundfreibetrag: €12,348; progressive to 42/45% | Annual return; quarterly advances if assessed | Formulas: Grundtabelle published by the Federal Ministry of Finance (BMF) |
-| VAT (USt) | Turnover | Everyone unless KUR | KUR ≤€25k prior, ≤€100k current; start year ≤€25k; Voranmeldung monthly if VAT owed > €9k | Voranmeldung monthly/quarterly; annual return | Vorsteuerabzug if not on KUR |
+| VAT (USt) | Turnover | Everyone (KUR exempts your sales, with exceptions such as reverse charge under § 13b UStG) | KUR ≤€25k prior, ≤€100k current; start year ≤€25k; Voranmeldung monthly if VAT owed > €9k | Voranmeldung monthly/quarterly; annual return | Vorsteuerabzug if not on KUR |
 | Trade tax (GewSt) | Adjusted trade profit (Gewerbeertrag) | Commercial businesses | €24,500 allowance for sole proprietors and partnerships; 3.5% × municipal Hebesatz | Annual return if required | Check Hebesatz: e.g., <https://www.hebesatzdatenbank.de/> |
 | Solidarity surcharge (Soli) | Add-on to ESt | High earners | Based on ESt amount | With ESt | --- |
 | Church tax | Add-on to ESt | If registered church member | 8–9% of ESt | With ESt | --- |
 
 Hebesatz calculators by state: <https://www.hebesatzdatenbank.de/> (filter by Bundesland).
-Formulas/refs: income tax (Grundtabelle BMF), VAT (§§18, 19 UStG), trade tax (§11 GewStG; calculator <https://bmf-steuerrechner.de/gewst/>), solidarity surcharge (BMF info page).
+Formulas/refs: income tax (Grundtabelle BMF), VAT (§§ 13b, 18, 19 UStG), trade tax (§11 GewStG; calculator <https://bmf-steuerrechner.de/gewst/>), solidarity surcharge (BMF info page).
 
 #### 1. Income tax (Einkommensteuer)
 
@@ -369,7 +370,7 @@ The screenshot below uses the 2024 tariff to illustrate the difference between t
 
 #### 2. VAT (Umsatzsteuer)
 
-Most freelancers and Gewerbe owners must charge VAT (Mehrwertsteuer/Umsatzsteuer). The standard rate in Germany is 19%; some items like books and many foods use a reduced 7% rate. Exception: Kleinunternehmer: from 2025 the national thresholds are up to €25,000 turnover in the previous calendar year and up to €100,000 in the current year. The start-year ceiling is €25,000.
+Most freelancers and Gewerbe owners must charge VAT (Mehrwertsteuer/Umsatzsteuer). The standard rate in Germany is 19%; some items like books and many foods use a reduced 7% rate. Exception: Kleinunternehmer: from 2025 the national thresholds are up to €25,000 turnover in the previous calendar year and up to €100,000 in the current year. The start-year ceiling is €25,000. The exemption applies to your sales, while specific transactions such as purchasing foreign services under reverse charge (§ 13b UStG) can still trigger VAT — see [Applying Kleinunternehmerregelung](#applying-kleinunternehmerregelung) below.
 
 #### 3. Trade tax (Gewerbesteuer)
 
@@ -735,6 +736,7 @@ The home-office daily allowance is €6, capped at €1,260/year. It generally a
 - **Limits.** In the start year, the KUR ceiling is €25,000 of actual qualifying turnover. In later years, the limits are €25,000 in the previous year and €100,000 in the current year, both inclusive. [§ 19 UStG](https://www.gesetze-im-internet.de/ustg_1980/__19.html)
 - Normal VAT rules apply to the whole transaction that takes you over the applicable ceiling.
 - Sum all activities; notify Finanzamt and clients when switching.
+- **Reverse charge still applies.** KUR does not exempt you from paying German VAT on foreign services under § 13b UStG, and you cannot reclaim it as input VAT (Vorsteuerabzug).
 - A drawback of KUR is that input VAT on purchases for your exempt sales generally stays in your costs. A voluntary switch to standard VAT binds you for at least five calendar years. You can return to KUR afterwards if you meet its conditions. [§ 19 UStG](https://www.gesetze-im-internet.de/ustg_1980/__19.html)
 
 From 2025 the German small-business rule (§19 UStG) works with two net limits:
@@ -748,7 +750,23 @@ All business activities count together (services + goods, etc.). If you break th
 2. Update clients/contracts for the new VAT treatment.
 3. Notify Finanzamt and file returns with VAT going forward.
 
-For details, see BMF/IHK guidance or ask a tax advisor. [BMF guidance on KUR](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.html)
+**Important: Kleinunternehmerregelung does not exempt you from Reverse Charge ([§ 13b UStG](https://www.gesetze-im-internet.de/ustg_1980/__13b.html)).**
+
+When purchasing services from foreign providers (both within the EU and outside it), a Kleinunternehmer can still be required to self-assess and pay German VAT.
+
+This is especially relevant when paying for:
+
+- Google Ads and Meta Ads;
+- foreign SaaS tools;
+- subscriptions to ChatGPT, Claude and other AI services;
+- foreign hosting and cloud services;
+- services from foreign contractors.
+
+For example, if a foreign provider issues an invoice for €100 without VAT and reverse charge applies, a Kleinunternehmer must pay €19 to the Finanzamt. Because there is no right to Vorsteuerabzug, the effective cost of the service is €119.
+
+Even under Kleinunternehmerregelung, these transactions trigger a VAT filing obligation under [§ 18(4a) UStG](https://www.gesetze-im-internet.de/ustg_1980/__18.html). See [Chapter 3](#vat-on-deals-within-the-eu-reverse-charge) for reverse charge on international deals and [Chapter 10](#taxes-and-bookkeeping-for-ai-subscriptions) for how foreign AI subscriptions are handled under KUR.
+
+For details, see BMF/IHK guidance or ask a tax advisor. [§ 19 UStG](https://www.gesetze-im-internet.de/ustg_1980/__19.html) · [BMF guidance on KUR](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.html) · [IHK Hannover guidance on Kleinunternehmer](https://www.ihk.de/blueprint/servlet/hihk24/hauptnavigation/recht/steuerrecht/umsatzsteuer/kleinunternehmer-im-ust-5213920)
 
 ### Asset depreciation
 Freelancers can depreciate large purchases (computers, office furniture, equipment) over several years to spread deductions across tax periods.
