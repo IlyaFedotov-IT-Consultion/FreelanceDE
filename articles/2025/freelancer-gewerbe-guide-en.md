@@ -150,6 +150,7 @@ Questions or feedback? Email fedotov.ilya (at) gmail.com or reach out on [Linked
 
 | **Change** | **Page** | **Date** | **Comments** | **Author** |
 |----|:--:|:--:|:--:|:--:|
+| EV example and insurance overview | Chapters 2 and 6 | 04.12.2026 | EV example now uses a 2026 purchase within the €100,000 ceiling for the 0.25% rate; insurance table image replaced with a text table that matches the figures in the chapter | Ilya |
 | Reverse charge for Kleinunternehmer | Chapter 2 | 30.11.2026 | Added § 13b UStG and § 18(4a) UStG warning to Kleinunternehmerregelung, cross-links to Chapters 3 and 10, and clarified the tax overview table | Ilya |
 | Chapter 11: closing the business | Chapter 11 | 20.11.2026 | Close or keep as a side gig, Freiberufler and Gewerbe, final-year taxes, insurance, self-employment residence permits, checklist | Ilya |
 | Chapter 10: AI in freelancing | Chapter 10 | 18.11.2026 | Claude and Codex plans and training, GDPR and AVV, NDAs and § 203 StGB, AI Act, reverse charge for subscriptions, German Business Kit (preview) | Ilya |
@@ -601,7 +602,7 @@ EVs and plug-in hybrids have special relief for income tax. The **0.25%** rate f
 
 ##### EV calculation example
 
-Example: EV list price €52,000 bought in 2020. At 0.25%:
+Example: EV list price €52,000 bought in 2026, within the €100,000 ceiling. At 0.25%:
 
 - *(€52,000 × 0.25%) × 12 months = **€1,560**.*
 
@@ -1662,9 +1663,18 @@ Can protect business assets such as office equipment against covered events, for
 
 Cost: €5–€10/month.
 
-Insurance table (September 2024 illustration, with historical costs and simplified cover descriptions):
+Insurance overview (figures from the sections above; voluntary policy prices are examples from the earlier edition, so ask for a quote for your activity, cover and deductible):
 
-![Insurance table for the self-employed: mandatory or optional and monthly cost, September 2024](../assets/freelancer-gewerbe-guide/media/en/insurance-overview-en.png)
+| Type of insurance | Mandatory or optional | Guide cost per month |
+| --- | --- | --- |
+| Health and long-term care insurance (Krankenversicherung + Pflegeversicherung) | Mandatory | GKV rate or PKV tariff; 2026 GKV contribution ceiling €5,812.50 |
+| Accident insurance (Unfallversicherung) | Depends on the law and the Berufsgenossenschaft's statutes; otherwise voluntary | Ask the responsible insurer |
+| Pension insurance (Altersvorsorge) | Compulsory for some groups; otherwise usually voluntary | €112.16–€1,571.70 (voluntary statutory contributions, 2026) |
+| Disability insurance (Berufsunfähigkeitsversicherung) | Recommended | €60–€200 |
+| Professional liability (Berufshaftpflichtversicherung) | Recommended; compulsory in some regulated professions | €10–€50 |
+| Business liability (Betriebshaftpflichtversicherung) | Recommended | €8–€25 |
+| Legal protection (Gewerblicher Rechtsschutz) | Recommended | €25–€50 |
+| Business property insurance (Geschäftsinhaltsversicherung) | Recommended, especially with your own office | €5–€10 |
 
 <a id="9-conclusion"></a>
 
