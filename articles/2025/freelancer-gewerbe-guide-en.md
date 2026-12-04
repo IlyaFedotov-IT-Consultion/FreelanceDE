@@ -150,6 +150,7 @@ Questions or feedback? Email fedotov.ilya (at) gmail.com or reach out on [Linked
 
 | **Change** | **Page** | **Date** | **Comments** | **Author** |
 |----|:--:|:--:|:--:|:--:|
+| Retention periods in the tax return section | Chapter 3 | 04.12.2026 | Replaced "keep all documents at least 10 years" with the § 147 AO periods (8/10/6 years); added EU storage rule and notifying the invoice storage location | Ilya |
 | EV example and insurance overview | Chapters 2 and 6 | 04.12.2026 | EV example now uses a 2026 purchase within the €100,000 ceiling for the 0.25% rate; insurance table image replaced with a text table that matches the figures in the chapter | Ilya |
 | Reverse charge for Kleinunternehmer | Chapter 2 | 30.11.2026 | Added § 13b UStG and § 18(4a) UStG warning to Kleinunternehmerregelung, cross-links to Chapters 3 and 10, and clarified the tax overview table | Ilya |
 | Chapter 11: closing the business | Chapter 11 | 20.11.2026 | Close or keep as a side gig, Freiberufler and Gewerbe, final-year taxes, insurance, self-employment residence permits, checklist | Ilya |
@@ -928,9 +929,9 @@ Ways to fill:
 ##### Providing documents
 
 You don’t attach receipts/contracts to the filing, but:
-- **Retention:** Keep all supporting documents for at least **10 years** (paper or digital).
+- **Retention:** Keep supporting documents, paper or digital, in case of a tax audit. Invoices, receipts and bank statements (Buchungsbelege) for **8 years**, books and the EÜR for **10 years**, business correspondence for **6 years**, counted from the end of the calendar year. See the [retention table](#how-to-track-expenses-and-keep-receipts). [§ 147 AO](https://www.gesetze-im-internet.de/ao_1977/__147.html)
 - Examples to keep: client invoices, expense receipts, purchase proofs, bank statements.
-Tip: use cloud storage to avoid loss and ensure quick access.
+Tip: use cloud storage to avoid loss and ensure quick access. Electronic records may be kept in Germany or another EU country without the Finanzamt's permission; outside the EU you need permission. If you store invoices electronically outside Germany, tell the Finanzamt where. Keep an extra copy on a separate drive as well. [§ 146 AO](https://www.gesetze-im-internet.de/ao_1977/__146.html) · [§ 14b UStG](https://www.gesetze-im-internet.de/ustg_1980/__14b.html)
 
 ### What expenses can EÜR include?
 
