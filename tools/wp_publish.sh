@@ -3,6 +3,7 @@
 #
 #   tools/wp_publish.sh ru|en            # dry run: back up live post, build, show diff size
 #   tools/wp_publish.sh ru|en --apply    # also update the post on production and verify it
+#   add --allow-removed-images when images were deleted from the Markdown (see wp_export.py)
 #
 # Posts: ru = 248 (/freelancer_guide_v4/), en = 280
 # (/freelancers-handbook-in-germany-v0-4-by-ilya-fedotov/). URLs and titles are not touched.
@@ -10,13 +11,20 @@
 # Requires SSH key access to production, WP-CLI there, and pandoc locally.
 set -euo pipefail
 
-LANG_CODE="${1:-}"; APPLY="${2:-}"
+LANG_CODE="${1:-}"; shift || true
+APPLY=""; EXPORT_ARGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --apply) APPLY="--apply" ;;
+    --allow-removed-images) EXPORT_ARGS+=("$arg") ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 case "$LANG_CODE" in
   ru) POST_ID=248 ;;
   en) POST_ID=280 ;;
-  *) echo "usage: $0 ru|en [--apply]" >&2; exit 2 ;;
+  *) echo "usage: $0 ru|en [--apply] [--allow-removed-images]" >&2; exit 2 ;;
 esac
-[[ -z "$APPLY" || "$APPLY" == "--apply" ]] || { echo "unknown option: $APPLY" >&2; exit 2; }
 
 REMOTE="${WP_SSH:-famtdqxc@45.82.189.107}"
 WP_HOME="${WP_HOME:-/var/www/vhosts/ilyafedotov.com}"
@@ -33,7 +41,7 @@ echo "1/4 Backing up live post $POST_ID -> $OUT/live.html"
 wp post get "$POST_ID" --field=post_content > "$OUT/live.html"
 
 echo "2/4 Building new content"
-python3 "$ROOT/tools/wp_export.py" --lang "$LANG_CODE" --reference "$OUT/live.html" --out "$OUT/new.html"
+python3 "$ROOT/tools/wp_export.py" --lang "$LANG_CODE" --reference "$OUT/live.html" --out "$OUT/new.html" ${EXPORT_ARGS[@]+"${EXPORT_ARGS[@]}"}
 if [[ "$LANG_CODE" == ru ]]; then
   # Local WordPress export without the related-reading block (gitignored).
   python3 - "$OUT/new.html" "$ROOT/blog/freelance-guide.ru.html" <<'PY'

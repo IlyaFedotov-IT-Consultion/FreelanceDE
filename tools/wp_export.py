@@ -13,7 +13,9 @@ only in WordPress so that public links keep working:
 - WordPress-only blocks: the FAQ Q&A block and the related-reading block.
 
 It refuses to write output if any id from the reference would disappear, if an
-internal link would point nowhere, or if the image counts differ.
+internal link would point nowhere, or if the image counts differ. With
+--allow-removed-images, images deleted from the Markdown are dropped instead:
+the remaining images are paired with published ones by identical alt text.
 Requires pandoc.
 """
 import argparse
@@ -54,7 +56,12 @@ def ids(text):
     return re.findall(r'\bid="([^"]+)"', text)
 
 
-def build(lang, reference):
+def alt_text(tag):
+    m = re.search(r'\balt="([^"]*)"', tag)
+    return m.group(1) if m else ""
+
+
+def build(lang, reference, allow_removed_images=False):
     cfg = LANGS[lang]
     html = subprocess.run(
         ["pandoc", "-f", "gfm", "-t", "html", "--wrap=none", str(cfg["md"])],
@@ -123,7 +130,23 @@ def build(lang, reference):
     ref_imgs = re.findall(r"<img [^>]*>", body)
     new_imgs = re.findall(r"<img [^>]*>", html)
     if len(ref_imgs) != len(new_imgs):
-        fail(f"image count differs: published {len(ref_imgs)}, Markdown {len(new_imgs)}")
+        if not allow_removed_images or len(new_imgs) > len(ref_imgs):
+            fail(f"image count differs: published {len(ref_imgs)}, Markdown {len(new_imgs)}")
+        # Images were removed from the Markdown: pair the rest by alt text, in order.
+        kept, dropped, j = [], [], 0
+        for tag in new_imgs:
+            alt = alt_text(tag)
+            while j < len(ref_imgs) and alt_text(ref_imgs[j]) != alt:
+                dropped.append(ref_imgs[j])
+                j += 1
+            if j == len(ref_imgs):
+                fail(f"image with alt {alt!r} has no published image with the same alt text")
+            kept.append(ref_imgs[j])
+            j += 1
+        dropped += ref_imgs[j:]
+        for tag in dropped:
+            print(f"wp_export: removing published image {alt_text(tag)!r}", file=sys.stderr)
+        ref_imgs = kept
     it = iter(ref_imgs)
 
     def media_img(m):
@@ -177,8 +200,10 @@ def main():
     ap.add_argument("--lang", choices=LANGS, required=True)
     ap.add_argument("--reference", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--allow-removed-images", action="store_true",
+                    help="drop published images removed from the Markdown, pairing the rest by alt text")
     a = ap.parse_args()
-    html = build(a.lang, a.reference.read_text(encoding="utf-8"))
+    html = build(a.lang, a.reference.read_text(encoding="utf-8"), a.allow_removed_images)
     a.out.write_text(html, encoding="utf-8")
     print(f"wp_export: wrote {a.out} ({len(html.encode())} bytes, {len(set(ids(html)))} ids)")
 
